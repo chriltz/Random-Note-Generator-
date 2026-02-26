@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Note Generator</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+      .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
+      button { font-size: 16px; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+      #note { font-size: 48px; margin: 18px 0 8px; }
+      .hint { color: #555; }
+    </style>
+  </head>
+  <body>
+    <h1>Random Note Generator</h1>
+
+    <div class="card">
+      <button id="btn">Generate Note</button>
+      <div id="note">—</div>
+      <div class="hint">Tip: say it out loud, then find it on the fretboard.</div>
+    </div>
+
+    <script>
+      const NOTES = [
+        "C", "C#", "Db", "D", "D#", "Eb", "E",
+        "F", "F#", "Gb", "G", "G#", "Ab", "A",
+        "A#", "Bb", "B", "E#", "Fb", "B#", "Cb"
+      ];
+
+      const btn = document.getElementById("btn");
+      const noteEl = document.getElementById("note");
+
+      function randomChoice(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function generate() {
+        noteEl.textContent = randomChoice(NOTES);
+      }
+
+      btn.addEventListener("click", generate);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") generate();
+      });
+    </script>
+  </body>
+</html>

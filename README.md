@@ -51,3 +51,4 @@ Your random note is: Gb
 ## Classroom Use
 
 A browser version is also available so students can use the tool instantly without installing Python.
+Link: https://chriltz.github.io/Random-Note-Generator-/

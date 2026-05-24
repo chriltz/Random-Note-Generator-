@@ -4,21 +4,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Random Note Generator</title>
+
     <style>
-      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
-      .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
-      button { font-size: 16px; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
-      #note { font-size: 48px; margin: 18px 0 8px; }
-      .hint { color: #555; }
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      #note {
+        font-size: 48px;
+        margin: 18px 0 8px;
+      }
+
+      #progress {
+        margin-top: 12px;
+        font-weight: 600;
+      }
+
+      .hint {
+        color: #555;
+        margin-top: 12px;
+      }
     </style>
   </head>
+
   <body>
     <h1>Random Note Generator</h1>
 
     <div class="card">
       <button id="btn">Generate Note</button>
+      <button id="resetBtn">Reset</button>
+
       <div id="note">—</div>
-      <div class="hint">Tip: say it out loud, then find it on the fretboard.</div>
+
+      <div id="progress">0 / 21 notes completed</div>
+
+      <div class="hint">
+        Tip: say it out loud, then find it on the fretboard.
+      </div>
     </div>
 
     <script>
@@ -29,19 +73,69 @@
       ];
 
       const btn = document.getElementById("btn");
+      const resetBtn = document.getElementById("resetBtn");
       const noteEl = document.getElementById("note");
+      const progressEl = document.getElementById("progress");
 
-      function randomChoice(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
+      let remainingNotes = [...NOTES];
+      let completedCount = 0;
+
+      function randomIndex(arr) {
+        return Math.floor(Math.random() * arr.length);
+      }
+
+      function updateProgress() {
+        progressEl.textContent = `${completedCount} / ${NOTES.length} notes completed`;
+      }
+
+      function finishSession() {
+        noteEl.textContent = "Great job!";
+        progressEl.textContent =
+          "You finished all 21 notes. Grab some water, take a short break, then reset when you're ready.";
+
+        btn.textContent = "Finished";
+        btn.disabled = true;
       }
 
       function generate() {
-        noteEl.textContent = randomChoice(NOTES);
+        if (remainingNotes.length === 0) {
+          finishSession();
+          return;
+        }
+
+        const index = randomIndex(remainingNotes);
+        const note = remainingNotes[index];
+
+        noteEl.textContent = note;
+
+        remainingNotes.splice(index, 1);
+        completedCount++;
+
+        updateProgress();
+
+        if (remainingNotes.length === 0) {
+          finishSession();
+        }
+      }
+
+      function reset() {
+        remainingNotes = [...NOTES];
+        completedCount = 0;
+
+        noteEl.textContent = "—";
+        btn.textContent = "Generate Note";
+        btn.disabled = false;
+
+        updateProgress();
       }
 
       btn.addEventListener("click", generate);
+      resetBtn.addEventListener("click", reset);
+
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") generate();
+        if (e.key === "Enter" && !btn.disabled) {
+          generate();
+        }
       });
     </script>
   </body>
